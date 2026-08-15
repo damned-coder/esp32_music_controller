@@ -113,13 +113,17 @@ void loop() {
 
   if (pausePressed) {
     pausePressed = false;
-    Serial.println("Pause/Play Track");
+
+    static bool isPlaying = false;
+
+    isPlaying = !isPlaying;
     
-    if(a2dp_sink.get_audio_state() == ESP_A2D_AUDIO_STATE_STARTED) {
-      a2dp_sink.pause();
-    }
-    else {
+    if (isPlaying) {
+      Serial.println("Sending Play Command");
       a2dp_sink.play();
+    } else {
+      Serial.println("Sending Pause Command");
+      a2dp_sink.pause();
     }
   }
 }
